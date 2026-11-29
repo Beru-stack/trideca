@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://YOUR-SITE-URL with your real Netlify/GitHub Pages URL after hosting, e.g. https://trideca.netlify.app -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-SITE-URL/index.html</loc></url>
+  <url><loc>https://YOUR-SITE-URL/about.html</loc></url>
+  <url><loc>https://YOUR-SITE-URL/products.html</loc></url>
+  <url><loc>https://YOUR-SITE-URL/orders.html</loc></url>
+  <url><loc>https://YOUR-SITE-URL/register.html</loc></url>
+  <url><loc>https://YOUR-SITE-URL/contact.html</loc></url>
+</urlset>
