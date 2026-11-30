@@ -1,0 +1,224 @@
+/* Trideca - one stylesheet for the whole site */
+/* House style - main #0b6b4f, ground #f6f1e7, ink #1f2937, accent #f59e0b */
+/* Headings: Georgia, serif. Body: Arial, sans-serif. */
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    background: #f6f1e7;
+    color: #1f2937;
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
+}
+
+h1, h2{
+    font-family: Georgia, serif;
+    color: #0b6b4f;
+}
+
+h3{
+    font-family: Georgia, serif;
+    color: #0b6b4f;
+}
+
+header{
+    background: #0b6b4f;
+    color: #f6f1e7;
+}
+
+header p{
+    margin: 0.25rem 0 0;
+}
+
+nav{
+    background: #1f2937;
+}
+
+nav a{
+    color: #f6f1e7;
+    text-decoration: none;
+}
+
+nav a:hover{
+    color: #f59e0b;
+    text-decoration: underline;
+}
+
+a{
+    color: #0b6b4f;
+}
+
+header, main, aside, footer{
+    padding: 1rem;
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+nav{
+    position: sticky;
+    top: 0;
+}
+
+nav ul{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 1rem;
+}
+
+main{
+    background: #f6f1e7;
+}
+
+aside{
+    background: #ffffff;
+    border-top: 4px solid #f59e0b;
+}
+
+footer{
+    background: #1f2937;
+    color: #f6f1e7;
+    text-align: center;
+}
+
+.cards{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card{
+    flex: 1 1 14rem;
+    padding: 1rem;
+    background: #ffffff;
+    border-top: 4px solid #f59e0b;
+}
+
+.card h3{
+    margin-top: 0;
+}
+
+.price{
+    font-weight: bold;
+    color: #0b6b4f;
+}
+
+.btn{
+    display: inline-block;
+    background: #f59e0b;
+    color: #1f2937;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Table styling */
+
+.table-scroll{
+    overflow-x: auto;
+}
+
+table{
+    width: 100%;
+    background: #ffffff;
+}
+
+th, td{
+    padding: 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid #d1d5db;
+}
+
+th{
+    background: #0b6b4f;
+    color: #f6f1e7;
+}
+
+/* Form styling */
+
+form label{
+    display: block;
+    margin-top: 0.75rem;
+    font-weight: bold;
+}
+
+form input, form select, form textarea{
+    width: 100%;
+    padding: 0.6rem;
+    margin-top: 0.25rem;
+    border: 1px solid #9ca3af;
+}
+
+form button{
+    margin-top: 1rem;
+    background: #0b6b4f;
+    color: #ffffff;
+    padding: 0.7rem 1.4rem;
+    border: none;
+}
+
+/* Grid layout */
+
+body{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-areas:
+    "header header"
+    "nav nav"
+    "main aside"
+    "footer footer";
+}
+
+header{
+    grid-area: header;
+}
+
+nav{
+    grid-area: nav;
+}
+
+main{
+    grid-area: main;
+}
+
+aside{
+    grid-area: aside;
+}
+
+footer{
+    grid-area: footer;
+}
+
+/* Responsive web design - phone */
+
+@media (max-width: 700px){
+    body{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+    }
+
+    nav{
+        position: static;
+    }
+
+    nav ul{
+        flex-direction: column;
+    }
+
+    aside{
+        border-top: 4px solid #f59e0b;
+    }
+}
