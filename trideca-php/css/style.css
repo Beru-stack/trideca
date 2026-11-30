@@ -2,6 +2,8 @@
 /* House style - main #0b6b4f, ground #f6f1e7, ink #1f2937, accent #f59e0b */
 /* Headings: Georgia, serif. Body: Arial, sans-serif. */
 
+/* Base */
+
 *{
     box-sizing: border-box;
 }
@@ -10,49 +12,21 @@ body{
     margin: 0;
     background: #f6f1e7;
     color: #1f2937;
-    line-height: 1.5;
+    line-height: 1.6;
     font-family: Arial, sans-serif;
 }
 
-h1, h2{
+h1, h2, h3{
     font-family: Georgia, serif;
     color: #0b6b4f;
 }
 
-h3{
-    font-family: Georgia, serif;
-    color: #0b6b4f;
-}
-
-header{
-    background: #0b6b4f;
-    color: #f6f1e7;
-}
-
-header p{
-    margin: 0.25rem 0 0;
-}
-
-nav{
-    background: #1f2937;
-}
-
-nav a{
-    color: #f6f1e7;
-    text-decoration: none;
-}
-
-nav a:hover{
-    color: #f59e0b;
-    text-decoration: underline;
+h2{
+    margin-top: 0;
 }
 
 a{
     color: #0b6b4f;
-}
-
-header, main, aside, footer{
-    padding: 1rem;
 }
 
 img{
@@ -60,34 +34,110 @@ img{
     height: auto;
 }
 
+/* Header */
+
+header{
+    background: linear-gradient(135deg, #0b6b4f, #064d35);
+    color: #ffffff;
+    padding: 1.75rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.25);
+}
+
+header h1{
+    color: #ffffff;
+    font-size: 2.25rem;
+    margin: 0;
+}
+
+header p{
+    margin: 0.25rem 0 0;
+    color: #f6f1e7;
+}
+
+/* Nav */
+
 nav{
+    background: #1f2937;
     position: sticky;
     top: 0;
+    box-shadow: 0 2px 6px rgba(31, 41, 55, 0.2);
 }
 
 nav ul{
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    gap: 0.5rem;
     list-style: none;
     margin: 0;
-    padding: 0.75rem 1rem;
+    padding: 0.6rem 1rem;
 }
+
+nav a{
+    display: inline-block;
+    color: #f6f1e7;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+}
+
+nav a:hover{
+    background: #f59e0b;
+    color: #1f2937;
+}
+
+nav a.active{
+    background: #f59e0b;
+    color: #1f2937;
+    font-weight: bold;
+}
+
+/* Main */
 
 main{
     background: #f6f1e7;
+    padding: 1.5rem;
 }
+
+main h2{
+    border-left: 5px solid #f59e0b;
+    padding-left: 0.75rem;
+}
+
+main p{
+    margin-top: 0.5rem;
+}
+
+/* Aside */
 
 aside{
     background: #ffffff;
     border-top: 4px solid #f59e0b;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.12);
+    padding: 1.25rem;
+    margin: 1.5rem 1rem 1.5rem 0;
 }
+
+aside h2{
+    border-left: none;
+    padding-left: 0;
+}
+
+/* Footer */
 
 footer{
     background: #1f2937;
     color: #f6f1e7;
     text-align: center;
+    padding: 1.5rem 1rem;
+    border-top: 4px solid #f59e0b;
 }
+
+footer p{
+    margin: 0.25rem 0;
+}
+
+/* Cards */
 
 .cards{
     display: flex;
@@ -97,9 +147,16 @@ footer{
 
 .card{
     flex: 1 1 14rem;
-    padding: 1rem;
+    padding: 1.25rem;
     background: #ffffff;
     border-top: 4px solid #f59e0b;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.12);
+}
+
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(31, 41, 55, 0.18);
 }
 
 .card h3{
@@ -111,38 +168,132 @@ footer{
     color: #0b6b4f;
 }
 
-.btn{
-    display: inline-block;
-    background: #f59e0b;
+/* Stat cards */
+
+.stats{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.stat{
+    flex: 1 1 10rem;
+    padding: 1.25rem;
+    background: #ffffff;
+    border-top: 4px solid #0b6b4f;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.12);
+    text-align: center;
+}
+
+.stat:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(31, 41, 55, 0.18);
+}
+
+.stat-number{
+    font-family: Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #0b6b4f;
+    margin: 0;
+}
+
+.stat-label{
     color: #1f2937;
-    padding: 0.6rem 1.2rem;
-    text-decoration: none;
+    margin: 0.25rem 0 0;
+}
+
+/* Badges */
+
+.badge{
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.badge-low{
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-ok{
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Messages */
+
+.success{
+    background: #d1fae5;
+    color: #065f46;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
     font-weight: bold;
 }
 
-/* Table styling */
+.error{
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Tables */
 
 .table-scroll{
     overflow-x: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.12);
 }
 
 table{
     width: 100%;
     background: #ffffff;
+    border-collapse: collapse;
 }
 
 th, td{
-    padding: 0.6rem;
+    padding: 0.75rem;
     text-align: left;
     border-bottom: 1px solid #d1d5db;
 }
 
 th{
     background: #0b6b4f;
-    color: #f6f1e7;
+    color: #ffffff;
 }
 
-/* Form styling */
+tr:hover td{
+    background: #f6f1e7;
+}
+
+caption{
+    font-weight: bold;
+    padding: 0.75rem;
+    text-align: left;
+    color: #0b6b4f;
+}
+
+/* Forms */
+
+.form-card{
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(31, 41, 55, 0.12);
+    padding: 1.5rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.form-card h2{
+    border-left: none;
+    padding-left: 0;
+}
 
 form label{
     display: block;
@@ -152,9 +303,34 @@ form label{
 
 form input, form select, form textarea{
     width: 100%;
-    padding: 0.6rem;
+    padding: 0.65rem;
     margin-top: 0.25rem;
     border: 1px solid #9ca3af;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    max-width: 100%;
+}
+
+form input:focus, form select:focus, form textarea:focus{
+    outline: 3px solid #f59e0b;
+    border-color: #0b6b4f;
+}
+
+/* Buttons */
+
+.btn{
+    display: inline-block;
+    background: #f59e0b;
+    color: #1f2937;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.btn:hover{
+    background: #d97706;
+    color: #ffffff;
 }
 
 form button{
@@ -163,6 +339,25 @@ form button{
     color: #ffffff;
     padding: 0.7rem 1.4rem;
     border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover{
+    background: #064d35;
+}
+
+.btn-danger{
+    background: #ffffff;
+    color: #b91c1c;
+    border: 2px solid #b91c1c;
+    padding: 0.4rem 0.9rem;
+}
+
+.btn-danger:hover{
+    background: #b91c1c;
+    color: #ffffff;
 }
 
 /* Grid layout */
@@ -219,6 +414,10 @@ footer{
     }
 
     aside{
-        border-top: 4px solid #f59e0b;
+        margin: 0 1rem 1.5rem;
+    }
+
+    header h1{
+        font-size: 1.75rem;
     }
 }
