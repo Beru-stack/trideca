@@ -5,8 +5,7 @@ so it can be hosted publicly and found on Google. Nothing in the pages,
 layout or CSS was redesigned.
 
 What changed vs the class version:
-- Every page now has a descriptive <title> and meta description using the
-  Paystack description: "Trideca is a web app that helps small shops in
+- Every page now has a descriptive <title> and meta description: "Trideca is a web app that helps small shops in
   Kenya track their stock and sales..."
 - Added sitemap.xml (6 pages) and robots.txt — replace YOUR-SITE-URL in
   both files with your real hosted URL after step 2.
