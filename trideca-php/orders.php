@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/auth.php'; // Only a logged-in shop owner may see this page
 require_once 'includes/db.php'; // 1 · CONNECT
 $page_title = 'Orders';
 $page_heading = 'Trideca';
@@ -24,10 +25,10 @@ $day_total = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['day_total'];
 <?php
 // A one-line message after a sale is recorded
 if (isset($_GET['saved'])) {
-    echo '<p>The sale was recorded.</p>';
+    echo '<p class="success">The sale was recorded.</p>';
 }
 ?>
-<form action="orders.php" method="get">
+<form class="form-card" action="orders.php" method="get">
 <label for="date">Show the sales on</label>
 <input type="date" id="date" name="date" value="<?php echo htmlspecialchars($date); ?>">
 <button type="submit">Show</button>
@@ -35,6 +36,7 @@ if (isset($_GET['saved'])) {
 
 <p><?php echo $count; ?> sales on this day. Total: KES <?php echo number_format($day_total, 2); ?>.</p>
 
+<section class="form-card">
 <h2>Record a sale</h2>
 <form id="sale-form" action="process-sale.php" method="post">
 <label for="product">Product</label>
@@ -58,6 +60,7 @@ while ($row = mysqli_fetch_assoc($list)) {
 
 <button type="submit">Record sale</button>
 </form>
+</section>
 
 <div class="table-scroll">
 <table>
