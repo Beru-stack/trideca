@@ -65,6 +65,25 @@ CREATE TABLE shop (
 );
 
 
+-- --- Accounts ---------------------------------------------------------------
+-- One row per duka that can log in. Each account belongs to one shop.
+-- The password is stored as a hash, never as plain text, so nobody
+-- reading this table can see the password. The hash is made when the
+-- duka registers, in process-register.php — no password is seeded here.
+-- The seed shop below, Mama Njeri Duka, has no account, so it cannot
+-- log in. Register a new duka to test logging in.
+
+CREATE TABLE account (
+    account_id    INT AUTO_INCREMENT PRIMARY KEY,
+    shop_id       INT          NOT NULL,
+    phone         VARCHAR(20)  NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+
+    CONSTRAINT fk_account_shop
+        FOREIGN KEY (shop_id) REFERENCES shop(shop_id)
+);
+
+
 -- --- Products: the four from the static site ---------------------------------
 -- Stock is the count on the shelf now, after the sales below.
 
