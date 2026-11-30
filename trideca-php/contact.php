@@ -8,6 +8,7 @@ include 'includes/header.php';
   <p>Questions about Trideca? Talk to us.</p>
   <p><strong>Email:</strong> hello@trideca.example<br><strong>Phone:</strong> 0712 345 678<br><strong>Office:</strong> Moi Avenue, Nairobi.</p>
   <p>This form is not saved yet. To reach us, call or email us at the details above.</p>
+  <section class="form-card">
   <form>
     <label for="name">Your name</label>
     <input id="name" name="name" type="text" required>
@@ -17,6 +18,7 @@ include 'includes/header.php';
     <textarea id="message" name="message" rows="4" required></textarea>
     <button type="submit">Send message</button>
   </form>
+  </section>
 </main>
 
 <?php include 'includes/aside.php'; ?>
