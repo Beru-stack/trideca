@@ -9,14 +9,9 @@ $result = mysqli_query($conn, "SELECT shop_name, owner_name, phone, location FRO
 $count = mysqli_num_rows($result);
 ?>
 <main>
-<?php
-// A one-line message after a save
-if (isset($_GET['saved'])) {
-    echo '<p>The duka was registered.</p>';
-}
-?>
+  <section class="form-card">
   <h2>Register your duka</h2>
-  <p>Create an account to start tracking your stock.</p>
+  <p>Create an account to start tracking your stock. You will log in with your phone number and password.</p>
   <form action="process-register.php" method="post">
     <label for="shop">Shop name</label>
     <input id="shop" name="shop" type="text" required>
@@ -31,8 +26,14 @@ if (isset($_GET['saved'])) {
       <option value="Kisumu">Kisumu</option>
       <option value="Nakuru">Nakuru</option>
     </select>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required>
+    <label for="confirm-password">Confirm password</label>
+    <input id="confirm-password" name="confirm_password" type="password" required>
     <button type="submit">Register my duka</button>
   </form>
+  <p>Already registered? <a href="login.php">Log in</a>.</p>
+  </section>
 
   <h2>Registered dukas</h2>
   <p><?php echo $count; ?> dukas registered.</p>
