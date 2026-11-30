@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/auth.php'; // Only a logged-in shop owner may see this page
 require_once 'includes/db.php'; // 1 · CONNECT
 $page_title = 'Products';
 $page_heading = 'Trideca';
@@ -12,16 +13,16 @@ $count = mysqli_num_rows($result);
 <?php
 // A one-line message after a save, a restock or a delete
 if (isset($_GET['saved'])) {
-    echo '<p>The product was added.</p>';
+    echo '<p class="success">The product was added.</p>';
 }
 if (isset($_GET['restocked'])) {
-    echo '<p>The stock was added.</p>';
+    echo '<p class="success">The stock was added.</p>';
 }
 if (isset($_GET['deleted'])) {
-    echo '<p>The product was deleted.</p>';
+    echo '<p class="success">The product was deleted.</p>';
 }
 if (isset($_GET['notdeleted'])) {
-    echo '<p>That product cannot be deleted: it already has sales.</p>';
+    echo '<p class="error">That product cannot be deleted: it already has sales.</p>';
 }
 ?>
   <h2>Products in stock</h2>
@@ -46,9 +47,9 @@ if ($count === 0) {
     // 3 · FETCH each row, and 4 · SHOW it as a table row
     while ($row = mysqli_fetch_assoc($result)) {
         if ($row['stock'] <= $row['low_stock']) {
-            $status = 'Low stock';
+            $status = '<span class="badge badge-low">Low stock</span>';
         } else {
-            $status = 'In stock';
+            $status = '<span class="badge badge-ok">In stock</span>';
         }
         $id = $row['product_id'];
         echo '<tr>';
@@ -59,7 +60,7 @@ if ($count === 0) {
         // DELETE is a small form sent by post
         echo '<td><form action="delete-product.php" method="post">';
         echo '<input type="hidden" name="product_id" value="' . $id . '">';
-        echo '<button type="submit">Delete</button></form></td>';
+        echo '<button type="submit" class="btn-danger">Delete</button></form></td>';
         echo '</tr>';
     }
 }
@@ -68,6 +69,7 @@ if ($count === 0) {
   </table>
   </div>
 
+  <section class="form-card">
   <h2>Add a product</h2>
   <form action="process-product.php" method="post">
     <label for="product-name">Product name</label>
@@ -80,7 +82,9 @@ if ($count === 0) {
     <input id="low-stock" name="low_stock" type="number" value="5" required>
     <button type="submit">Add product</button>
   </form>
+  </section>
 
+  <section class="form-card">
   <h2>Restock a product</h2>
   <form action="process-restock.php" method="post">
     <label for="restock-product">Product</label>
@@ -98,6 +102,7 @@ while ($row = mysqli_fetch_assoc($list)) {
     <input id="add-stock" name="add_stock" type="number" required>
     <button type="submit">Add stock</button>
   </form>
+  </section>
 </main>
 
 <?php include 'includes/aside.php'; ?>
