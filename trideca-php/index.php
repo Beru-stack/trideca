@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/auth.php'; // Only a logged-in shop owner may see this page
 require_once 'includes/db.php'; // 1 · CONNECT
 $page_title = 'Home';
 $page_heading = 'Trideca';
@@ -23,10 +24,12 @@ $today_sales = mysqli_fetch_assoc($result)['today_sales'];
   <p><a class="btn" href="products.php">See products</a></p>
 
   <h2>Today at a glance</h2>
-  <p><?php echo $total_products; ?> products in stock.</p>
-  <p><?php echo $low_products; ?> products running low.</p>
-  <p>KES <?php echo number_format($total_sales, 2); ?> sold in total.</p>
-  <p>KES <?php echo number_format($today_sales, 2); ?> sold today.</p>
+  <div class="stats">
+    <article class="stat"><p class="stat-number"><?php echo $total_products; ?></p><p class="stat-label">Products in stock</p></article>
+    <article class="stat"><p class="stat-number"><?php echo $low_products; ?></p><p class="stat-label">Running low</p></article>
+    <article class="stat"><p class="stat-number">KES <?php echo number_format($total_sales, 2); ?></p><p class="stat-label">Sold in total</p></article>
+    <article class="stat"><p class="stat-number">KES <?php echo number_format($today_sales, 2); ?></p><p class="stat-label">Sold today</p></article>
+  </div>
 
   <h2>What Trideca does</h2>
   <div class="cards">
