@@ -24,6 +24,9 @@ if (isset($_GET['deleted'])) {
 if (isset($_GET['notdeleted'])) {
     echo '<p class="error">That product cannot be deleted: it already has sales.</p>';
 }
+if (isset($_GET['invalid'])) {
+    echo '<p class="error">That delete did not work: please use the Delete button on this page.</p>';
+}
 ?>
   <h2>Products in stock</h2>
   <p><?php echo $count; ?> products in stock. Prices are in Kenya Shillings.</p>
