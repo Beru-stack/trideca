@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/auth.php'; // Only a logged-in shop owner may change data
 // process-restock.php — UPDATE: adds stock to one product, sent by the form on products.php
 require_once 'includes/db.php';
 
