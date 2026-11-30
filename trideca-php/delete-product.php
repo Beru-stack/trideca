@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/auth.php'; // Only a logged-in shop owner may change data
 // delete-product.php — DELETE: removes one product, sent by the small form on each row.
 // It accepts post only: a link (get) must never change data.
 // A product with sales is never deleted: its sales would lose their product.
