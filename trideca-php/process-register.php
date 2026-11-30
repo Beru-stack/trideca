@@ -1,5 +1,5 @@
 <?php
-// process-register.php — CREATE: registers one duka sent by the form on register.php
+// process-register.php — CREATE: registers one duka and its login account
 require_once 'includes/db.php';
 
 // 1 · Only a form sent by post may register a duka
@@ -13,6 +13,8 @@ $shop = trim($_POST['shop'] ?? '');
 $owner = trim($_POST['owner'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
 $location = $_POST['location'] ?? '';
+$password = $_POST['password'] ?? '';
+$confirm = $_POST['confirm_password'] ?? '';
 
 // 3 · Check every value again, on the server — the browser's checks can be removed
 $errors = [];
@@ -29,17 +31,48 @@ $places = ['Nairobi', 'Mombasa', 'Kisumu', 'Nakuru'];
 if (!in_array($location, $places, true)) {
     $errors[] = 'Choose a location from the list.';
 }
+if (strlen($password) < 6) {
+    $errors[] = 'Choose a password of at least 6 characters.';
+}
+if ($password !== $confirm) {
+    $errors[] = 'The two passwords do not match.';
+}
 
-// 4 · Save it: a prepared INSERT
+// 4 · Check the phone is not already registered: a prepared SELECT on account
+if (count($errors) === 0) {
+    $stmt = mysqli_prepare($conn, 'SELECT account_id FROM account WHERE phone = ?');
+    mysqli_stmt_bind_param($stmt, 's', $phone);
+    mysqli_stmt_execute($stmt);
+    if (mysqli_fetch_assoc(mysqli_stmt_get_result($stmt)) !== null) {
+        $errors[] = 'That phone number is already registered. Log in instead.';
+    }
+}
+
+// 5 · Save it: first the shop, then the account that belongs to it.
+// The password is stored as a hash, never as plain text.
 if (count($errors) === 0) {
     $stmt = mysqli_prepare($conn, 'INSERT INTO shop (shop_name, owner_name, phone, location) VALUES (?, ?, ?, ?)');
     mysqli_stmt_bind_param($stmt, 'ssss', $shop, $owner, $phone, $location);
     mysqli_stmt_execute($stmt);
-    header('Location: register.php?saved=1');
-    exit;
+    $shop_id = mysqli_insert_id($conn);
+
+    $hash = password_hash($password, PASSWORD_DEFAULT);
+    $stmt = mysqli_prepare($conn, 'INSERT INTO account (shop_id, phone, password_hash) VALUES (?, ?, ?)');
+    mysqli_stmt_bind_param($stmt, 'iss', $shop_id, $phone, $hash);
+    if (mysqli_stmt_execute($stmt)) {
+        header('Location: login.php?registered=1');
+        exit;
+    }
+
+    // The account could not be saved: remove the shop just added,
+    // so there is no half-registered duka with no way to log in.
+    $stmt = mysqli_prepare($conn, 'DELETE FROM shop WHERE shop_id = ?');
+    mysqli_stmt_bind_param($stmt, 'i', $shop_id);
+    mysqli_stmt_execute($stmt);
+    $errors[] = 'The duka could not be registered. Try again.';
 }
 
-// 5 · Something was wrong: say what, in words a shop owner understands
+// 6 · Something was wrong: say what, in words a shop owner understands
 $page_title = 'Register your duka';
 $page_heading = 'Register your duka';
 include 'includes/header.php';
