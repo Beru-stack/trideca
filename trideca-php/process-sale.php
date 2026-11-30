@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/auth.php'; // Only a logged-in shop owner may change data
 // process-sale.php — CREATE: records one sale sent by the form on orders.php
 require_once 'includes/db.php';
 
