@@ -47,8 +47,7 @@ Log in
    cannot log in. Register a new duka to test logging in.
 6. Passwords are stored hashed, never as plain text.
 
-WARNING: phpMyAdmin crashes MySQL on this laptop, so do not open
-phpMyAdmin. Import the database from the command line instead:
+You can also import the database from the command line:
 1. Open the XAMPP Shell, or a Command Prompt, in the trideca folder.
 2. Run: mysql -u root < trideca.sql
 3. There is no password for root in XAMPP, so it should just run.
